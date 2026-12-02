@@ -6,7 +6,7 @@ O app usa Expo, TypeScript e React Navigation. A API própria usa Node.js, Expre
 
 ## Vídeo de demonstração
 
-[Vídeo de demonstração](https://github.com/ziborge/Agenda-de-servicos/raw/refs/heads/video-demonstracao/docs/demonstracao-agenda-pausada.mp4)
+[Gravação](https://github.com/ziborge/Agenda-de-servicos/raw/refs/heads/video-demonstracao/docs/agenda%20demonstra%C3%A7%C3%A3o.mp4)
 
 ## Executar no Windows com PowerShell
 
