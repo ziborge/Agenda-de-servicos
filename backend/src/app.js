@@ -3,6 +3,7 @@ const cors = require('cors');
 const db = require('./db');
 const { ErroHttp, asyncHandler, tratarErro } = require('./erros');
 const { lerId, dataValida, statusValidos, validar, validarVinculos } = require('./validacao');
+const { auth, exigirSessao } = require('./auth');
 const { calcularFim, gerarHorariosLivres } = require('./horarios');
 
 const app = express();
@@ -18,6 +19,8 @@ const calendario = new Intl.DateTimeFormat('sv-SE', { timeZone: fuso, year: 'num
 app.use(cors());
 app.use(express.json({ limit: '32kb', strict: false }));
 app.use('/api', api);
+api.use('/auth', auth);
+api.use(['/clientes', '/servicos', '/profissionais', '/agendamentos', '/resumo'], exigirSessao);
 
 const entidades = {
   profissionais: { tabela: 'profissional', padrao: { telefone: '', ativo: true, servicos: [] } },
