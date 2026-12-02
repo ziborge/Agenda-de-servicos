@@ -2,10 +2,15 @@
 
 Base local `http://localhost:3000/api`. Envie `Content-Type: application/json` para escritas. Os IDs são inteiros positivos. Datas de filtro usam `AAAA-MM-DD` no fuso configurado do atendimento. Horários de entrada incluem fuso ou `Z`. A API devolve horários em UTC e preços como texto decimal, conforme o retorno de `numeric` do PostgreSQL.
 
+Envie `Authorization: Bearer SEU_TOKEN` para consultar ou alterar dados da agenda. A verificação de saúde, o cadastro de conta e o login são públicos. As sessões valem 12 horas no servidor ou até o usuário sair. As contas representam membros da mesma equipe e compartilham a agenda.
+
 ## Rotas
 
 | Método | Rota | Parâmetros ou corpo | Resposta de sucesso |
 | --- | --- | --- | --- |
+| POST | `/auth/cadastro` | `nome`, `email`, `senha` | `201` com usuário, token e expiração |
+| POST | `/auth/login` | `email`, `senha` | `200` com usuário, token e expiração |
+| POST | `/auth/sair` | Bearer token | `204` |
 | GET | `/health` | — | `200 {"status":"ok"}` após consultar o banco |
 | GET | `/resumo` | — | `200` com objetos `totais`, `hoje`, `data` e `fuso` |
 | GET | `/clientes` | `busca` opcional, por nome | `200` lista de clientes |
@@ -35,6 +40,22 @@ Base local `http://localhost:3000/api`. Envie `Content-Type: application/json` p
 As listas vazias retornam `[]`. As buscas ignoram maiúsculas e minúsculas. O vínculo por PUT substitui a lista anterior. Em um PUT completo de profissional, omitir `servicos` equivale a enviar `[]`. Cadastros com atendimentos ativos futuros ou em curso retornam `409` ao excluir. Quando a exclusão é permitida, o histórico mantém os horários e os IDs relacionados podem retornar `null`.
 
 ## Exemplos de corpos e respostas
+
+### Acesso
+
+`POST /auth/cadastro`
+
+```json
+{"nome":"Equipe Demo","email":"equipe@example.com","senha":"SenhaDeExemplo"}
+```
+
+O login recebe apenas `email` e `senha`. Cadastro e login retornam o mesmo formato. O banco guarda o hash da senha e o hash do token. No exemplo, o token foi abreviado para documentação.
+
+```json
+{"usuario":{"id":1,"nome":"Equipe Demo","email":"equipe@example.com"},"token":"TOKEN_DE_EXEMPLO","expiraEm":"2027-01-12T23:00:00.000Z"}
+```
+
+`POST /auth/sair` usa o cabeçalho Bearer e invalida o token atual.
 
 ### Cliente
 
@@ -114,10 +135,12 @@ Os três IDs e `inicio` são obrigatórios. O backend calcula `fim`. O status pa
 | 201 | Registro criado |
 | 204 | Registro excluído, corpo vazio |
 | 400 | ID, filtro ou JSON inválido |
+| 401 | Credenciais inválidas ou sessão ausente, inválida ou expirada |
 | 404 | Recurso ou rota inexistente |
 | 409 | Conflito de horário, vínculo, exclusão ou integridade |
 | 413 | Corpo maior que o limite da API |
 | 422 | Campos ausentes ou inválidos, horário passado ou fora do expediente |
+| 429 | Muitas tentativas de cadastro ou login |
 | 500 | Erro interno com mensagem genérica |
 
 Exemplo de erro `422`

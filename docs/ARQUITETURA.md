@@ -4,6 +4,10 @@
 
 O app Expo usa Axios para chamar o backend Express. Os formulários validam entradas antes de enviar. O servidor valida novamente, responde em JSON e usa consultas parametrizadas com `pg`. ViaCEP preenche o endereço no formulário de cliente. A BrasilAPI alimenta a lista de feriados e bloqueia datas com feriado no formulário de agendamento. Quando a BrasilAPI está indisponível, o app avisa e permite tentar de novo ou seguir com a data escolhida.
 
+## Acesso
+
+O Expo reutiliza o fluxo de boas-vindas, cadastro e login do ServiceHub. O backend guarda senhas com scrypt e sal individual. Gera tokens aleatórios de sessão e persiste apenas os hashes desses tokens. Antes de servir dados da agenda, valida o token e a expiração. O app mantém o token em memória e o envia como Bearer. A agenda é compartilhada entre as contas do mesmo banco.
+
 ## Agendamentos
 
 O backend calcula o fim usando a duração atual do serviço. O fuso e o expediente são definidos no backend. A consulta de horários gera opções a cada 15 minutos, dentro do expediente, e descarta horários passados e ocupados. O POST e o PUT completo verificam novamente esses requisitos antes de gravar.
@@ -16,6 +20,19 @@ A exclusão de clientes, serviços e profissionais consulta primeiro a agenda at
 
 ```mermaid
 erDiagram
+    USUARIO ||--o{ SESSAO_USUARIO : abre
+    USUARIO {
+        int id_usuario PK
+        string nome
+        string email UK
+        string senha_sal
+        string senha_hash
+    }
+    SESSAO_USUARIO {
+        string token_hash PK
+        int id_usuario FK
+        timestamptz expira_em
+    }
     PROFISSIONAL ||--o{ PROFISSIONAL_SERVICO : atende
     SERVICO ||--o{ PROFISSIONAL_SERVICO : vincula
     CLIENTE o|--o{ AGENDAMENTO : solicita
