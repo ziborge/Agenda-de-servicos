@@ -32,16 +32,3 @@ Desenvolvi a área de categorias de serviços e a parte de gerenciamento de folg
 ### Maria Clara Lourenço
 
 Fiquei responsável pelo desenvolvimento da área de pagamentos do sistema, trabalhando na organização e no gerenciamento das informações relacionadas aos pagamentos dos serviços.
-
-## Contribuições na AV2
-
-Registrem o que cada integrante fez na versão entregue para Desenvolvimento Mobile, incluindo desenvolvimento, integração, testes, documentação ou gravação. Acrescentem uma referência ao trabalho realizado, se houver.
-
-| Integrante | Atividade realizada nesta AV2 | Referência, se houver |
-| --- | --- | --- |
-| Vinicius Teles | | |
-| Heitor Luiz | | |
-| Saul Saldanha de Moura | | |
-| Farlysson Katzenberg | | |
-| Manoel Davi de Moura | | |
-| Maria Clara Lourenço | | |
