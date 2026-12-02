@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const db = require('./db');
 const { ErroHttp, asyncHandler, tratarErro } = require('./erros');
-const { lerId, dataValida, statusValidos, validar } = require('./validacao');
+const { lerId, dataValida, statusValidos, validar, validarVinculos } = require('./validacao');
 const { calcularFim, gerarHorariosLivres } = require('./horarios');
 
 const app = express();
@@ -16,7 +16,7 @@ if (![abertura, fechamento].every((hora) => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(h
 const calendario = new Intl.DateTimeFormat('sv-SE', { timeZone: fuso, year: 'numeric', month: '2-digit', day: '2-digit' });
 
 app.use(cors());
-app.use(express.json({ limit: '32kb' }));
+app.use(express.json({ limit: '32kb', strict: false }));
 app.use('/api', api);
 
 const entidades = {
@@ -130,8 +130,7 @@ api.get('/profissionais/:id/servicos', asyncHandler(async (req, res) => {
 }));
 api.put('/profissionais/:id/servicos', asyncHandler(async (req, res) => {
   const id = lerId(req.params.id);
-  const { servicos } = validar('profissionais', { ...req.body, servicos: req.body?.servicos },
-    { nome: 'Vínculo', especialidade: 'Vínculo', telefone: '', ativo: true });
+  const servicos = validarVinculos(req.body);
   const ids = await transacao(async (conexao) => {
     await buscar(conexao, 'profissional', id, 'FOR UPDATE');
     return vincular(conexao, id, servicos);
@@ -207,7 +206,8 @@ async function salvarAgendamento(req, res) {
     const trocaStatus = anterior && corpo && Object.keys(corpo).length === 1 && Object.hasOwn(corpo, 'status');
     if (trocaStatus) {
       if (!statusValidos.includes(corpo.status)) throw new ErroHttp(422, 'Status inválido.', [{ campo: 'status', mensagem: 'Escolha um status válido.' }]);
-      if (anterior.status !== 'cancelado' || corpo.status === 'cancelado') {
+      if (corpo.status === 'cancelado' || anterior.status === corpo.status
+        || (anterior.status === 'agendado' && corpo.status === 'concluido')) {
         await conexao.query('UPDATE agendamento SET status = $1 WHERE id_agendamento = $2', [corpo.status, id]);
         return buscarAgendamento(conexao, id);
       }

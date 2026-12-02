@@ -18,7 +18,7 @@ function dataValida(valor) {
 
 function inicioValido(valor) {
   return typeof valor === 'string' && dataValida(valor.slice(0, 10))
-    && /T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,3})?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(valor)
+    && /^T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,3})?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(valor.slice(10))
     && Number.isFinite(Date.parse(valor));
 }
 
@@ -69,4 +69,12 @@ function validar(entidade, corpo, padrao = {}) {
   return dados;
 }
 
-module.exports = { lerId, dataValida, statusValidos, validar };
+function validarVinculos(corpo) {
+  const [teste, mensagem] = regras.profissionais.servicos;
+  if (!corpo || !teste(corpo.servicos)) {
+    throw new ErroHttp(422, 'Revise os serviços selecionados.', [{ campo: 'servicos', mensagem }]);
+  }
+  return corpo.servicos;
+}
+
+module.exports = { lerId, dataValida, statusValidos, validar, validarVinculos };
