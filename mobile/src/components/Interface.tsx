@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { cor, espaco } from '../constants/design';
 
 export const estilos = StyleSheet.create({
@@ -21,7 +21,9 @@ export function Pagina({ children }: { children: ReactNode }) {
 export function CustomButton({ rotulo, acao, tipo = 'principal', desativado = false, selecionado }:
   { rotulo: string; acao: () => void; tipo?: 'principal' | 'secundario' | 'perigo'; desativado?: boolean; selecionado?: boolean }) {
   const corFundo = tipo === 'principal' ? cor.destaque : tipo === 'perigo' ? cor.perigo : cor.painel;
+  const estadoWeb = Platform.OS === 'web' ? { 'aria-pressed': selecionado } : {};
   return <Pressable accessibilityRole="button" accessibilityState={{ disabled: desativado, selected: selecionado }}
+    {...estadoWeb}
     onPress={acao} disabled={desativado} style={({ pressed }) => ({
       backgroundColor: corFundo, borderWidth: 1, borderColor: selecionado ? cor.destaque : cor.linha,
       borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10, minHeight: 44, justifyContent: 'center',
