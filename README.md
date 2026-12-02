@@ -4,6 +4,10 @@ Aplicativo com criação de conta e acesso à agenda para cadastrar clientes, pr
 
 O app usa Expo, TypeScript e React Navigation. A API própria usa Node.js, Express e `pg`, com persistência em PostgreSQL. O app consulta ViaCEP para endereços e BrasilAPI para feriados. O projeto web existente está em [frontend](frontend/README.md).
 
+## Vídeo de demonstração
+
+Veja o cadastro de conta, a consulta de CEP pelo ViaCEP e o agendamento até o cancelamento. [Baixar a demonstração em MP4 (2 min e 3 s)](https://github.com/ziborge/Agenda-de-servicos/raw/refs/heads/video-demonstracao/docs/demonstracao-agenda-pausada.mp4)
+
 ## Executar no Windows com PowerShell
 
 1. Instale Git e Node.js 24 LTS. Crie um projeto no Supabase ou um banco local chamado `agenda` no PostgreSQL.
