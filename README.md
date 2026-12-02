@@ -1,69 +1,75 @@
-# ServiceHub · Agenda de Serviços
+# Agenda de Serviços
 
-Sistema web para negócios que trabalham com hora marcada (salões, barbearias, clínicas de estética e afins). Reúne em um só lugar os serviços oferecidos, a equipe, os clientes, a agenda e o financeiro, e impede que dois atendimentos ocupem o mesmo horário.
+Aplicativo para cadastrar clientes, profissionais e serviços, consultar horários livres e gerenciar agendamentos. Projeto Segunda Unidade de Desenvolvimento Mobile da UNINASSAU.
 
-Projeto acadêmico desenvolvido em grupo no curso de Ciência da Computação da UNINASSAU.
+O app usa Expo, TypeScript e React Navigation. A API própria usa Node.js, Express e `pg`, com persistência em PostgreSQL. O app consulta ViaCEP para endereços e BrasilAPI para feriados. O projeto web existente está em [frontend](frontend/README.md).
 
-**Acesse online:** https://servicehub-seven-blush.vercel.app
+## Executar no Windows com PowerShell
 
-> O site publicado roda em modo demonstração. Entre com qualquer e-mail e senha válidos para explorar o painel.
+1. Instale Git e Node.js 24 LTS. Crie um projeto no Supabase ou um banco local chamado `agenda` no PostgreSQL.
+2. No PowerShell, entre na pasta da branch do projeto. A partir da pasta raiz, prepare o backend.
 
-## Funcionalidades
+   ```powershell
+   cd C:\caminho\Agenda-de-servicos\backend
+   npm ci
+   Copy-Item .env.example .env
+   notepad .env
+   ```
 
-| Módulo | O que faz |
+3. Preencha `DATABASE_URL` no `backend/.env`. No Supabase, use **Connect → Session pooler**, substitua a senha na URL e configure `DB_SSL=true`. Codifique símbolos especiais da senha com percent-encoding. Para PostgreSQL local, ajuste host, porta e senha conforme sua instalação e use `DB_SSL=false`. A extensão `btree_gist` precisa estar disponível no banco. Se o login usado pelo app não puder habilitá-la, habilite-a com a conta administradora antes de executar o schema.
+
+   ```powershell
+   npm run db:init
+   npm run db:seed
+   npm test
+   npm run dev
+   ```
+
+   A carga inicial é opcional e roda somente se o banco estiver vazio. A API usa a porta 3000. Confira em `http://localhost:3000/api/health`.
+
+4. Abra outro PowerShell e prepare o app.
+
+   ```powershell
+   cd C:\caminho\Agenda-de-servicos\mobile
+   npm ci
+   Copy-Item .env.example .env
+   notepad .env
+   npx expo start
+   ```
+
+   Pressione **w** para web. Para Android, pressione **a** com um emulador configurado. Em aparelho físico, use um Expo Go compatível com o SDK do app e escaneie o QR Code. Se a versão instalada do Expo Go não suportar o SDK, use uma build de desenvolvimento.
+
+| Ambiente | `EXPO_PUBLIC_API_URL` |
 | --- | --- |
-| Agendamentos | Lista com filtros por status e data, criação, confirmação, conclusão e cancelamento |
-| Calendário | Agenda em visão de semana e de mês, com os horários livres e ocupados |
-| Serviços | Cadastro com duração, status ativo/inativo e organização por categorias |
-| Profissionais | Cadastro, serviços que cada um atende, horários de trabalho e folgas/férias |
-| Clientes | Cadastro com busca e endereço preenchido automaticamente pelo CEP |
-| Pagamentos | Registro, confirmação e estorno, com resumo do que foi recebido, pendente e estornado |
-| Atividades | Histórico das últimas ações feitas no sistema |
-| Workspace | Painel inicial com o resumo do dia e configurações do negócio |
-| Acesso | Landing page, login e cadastro de conta |
+| Web e simulador iOS | `http://localhost:3000` |
+| Emulador Android | `http://10.0.2.2:3000` |
+| Celular na mesma rede | `http://IP_DO_PC:3000` |
 
-## Tecnologias
+No Windows, descubra o IPv4 com `ipconfig`. Use a mesma rede Wi-Fi e permita conexões à porta 3000 na rede privada do firewall, se necessário. Depois de editar o `.env`, reinicie o Expo com `npx expo start -c`. Para conferir a compilação, execute `npx tsc --noEmit` e `npx expo export --platform web` na pasta `mobile`.
 
-**Front-end:** React 19, TypeScript, Vite, Tailwind CSS 4, React Router, Motion e Lucide.
+## Requisitos do professor
 
-**Back-end** (repositório separado): Java 21, Spring Boot 3, Spring Data JPA, PostgreSQL, Flyway e Swagger.
-
-## Repositórios do projeto
-
-| Parte | Repositório |
+| Requisito | Onde está |
 | --- | --- |
-| Front-end (este) | [ViniciusTeles06/Agenda-de-servicos](https://github.com/ViniciusTeles06/Agenda-de-servicos) |
-| Back-end | [lfernandonassau/MBF202602007](https://github.com/lfernandonassau/MBF202602007) |
-| Mobile | [ViniciusTeles06/servicehub-mobile](https://github.com/ViniciusTeles06/servicehub-mobile) |
+| RF01 Cadastro por formulário | `mobile/src/screens/Cadastro.tsx`, `Agendamento.tsx` |
+| RF02 Consulta de dados do banco | `mobile/src/screens/Listas.tsx`, `Inicio.tsx`, `backend/src/app.js` |
+| RF03 Atualização | `mobile/src/screens/Cadastro.tsx`, `Agendamento.tsx`, `Detalhe.tsx` |
+| RF04 Exclusão | `mobile/src/screens/Cadastro.tsx`, `Detalhe.tsx` |
+| RF05 Pesquisa e filtros | `mobile/src/screens/Listas.tsx`, `backend/src/app.js` |
+| RF06 API externa | `mobile/src/services/externas.ts`, formulários e Início |
+| RF07 Stack, Bottom Tabs e parâmetros | `mobile/App.tsx`, `mobile/src/navigation/` |
+| RF08 Persistência real | `database/schema.sql`, `backend/src/db.js` |
+| RF09 Mensagens claras | `backend/src/erros.js`, `mobile/src/services/api.ts`, `mobile/src/components/Interface.tsx` |
+| Telas, componentes, FlatList, hooks, loading e retry | Cinco listas/abas, três modos de formulário de cadastro, formulário e detalhe de agendamento em `mobile/src/screens/` e `mobile/src/components/` |
+| Axios e backend próprio com CRUD JSON | `mobile/src/services/api.ts`, `backend/src/app.js`, [API](docs/API.md) |
+| Cinco tabelas e relações | `database/schema.sql`, [Arquitetura](docs/ARQUITETURA.md) |
 
-## Como rodar
+## Documentação
 
-Pré-requisito: [Node.js](https://nodejs.org) 20 ou mais recente.
-
-```bash
-git clone https://github.com/ViniciusTeles06/Agenda-de-servicos.git
-cd Agenda-de-servicos/frontend
-npm install
-npm run dev
-```
-
-Depois abra http://localhost:5173 no navegador.
-
-Por padrão o sistema roda em **modo demonstração**: os dados são de exemplo e ficam salvos no próprio navegador, então dá para usar tudo sem o back-end. Qualquer e-mail e senha válidos entram no painel.
-
-Para ligar no back-end, veja a seção [Conectando ao back-end](frontend/README.md#conectando-ao-back-end) no README do front-end.
-
-## Estrutura
-
-```
-Agenda-de-servicos/
-└── frontend/
-    ├── public/            ícones e favicon
-    └── src/
-        ├── components/    layout (topo, menus) e componentes de interface reutilizáveis
-        ├── features/      uma pasta por módulo (agendamentos, clientes, pagamentos...)
-        └── lib/           acesso à API, formatação, datas e hooks compartilhados
-```
+- [API REST](docs/API.md)
+- [Arquitetura e modelo de dados](docs/ARQUITETURA.md)
+- [Roteiro do vídeo](docs/ROTEIRO_VIDEO.md)
+- [Modelo de participação](docs/RELATORIO_PARTICIPACAO.md)
 
 ## Equipe
 
@@ -75,7 +81,3 @@ Agenda-de-servicos/
 | [Farlysson Katzenberg](https://github.com/ziborge) | Clientes |
 | [Manoel Davi de Moura](https://github.com/DaviMoura-giithub) | Categorias de serviços e folgas/férias dos profissionais |
 | [Maria Clara Lourenço](https://github.com/mariaclarals) | Pagamentos |
-
-## Status
-
-Front-end com todos os módulos concluídos. Integração completa com o back-end em andamento.

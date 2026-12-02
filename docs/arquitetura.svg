@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Arquitetura da Agenda de Serviços</title>
+  <desc id="descricao">O app usa a API Express, que lê e grava no PostgreSQL. O app também consulta ViaCEP e BrasilAPI.</desc>
+  <defs>
+    <marker id="seta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#6553a4"/>
+    </marker>
+  </defs>
+  <rect width="820" height="290" rx="16" fill="#f5f3ff"/>
+  <g fill="#fff" stroke="#8272b9" stroke-width="2">
+    <rect x="28" y="52" width="185" height="70" rx="12"/>
+    <rect x="317" y="52" width="185" height="70" rx="12"/>
+    <rect x="605" y="52" width="185" height="70" rx="12"/>
+    <rect x="28" y="192" width="185" height="70" rx="12"/>
+  </g>
+  <g fill="none" stroke="#6553a4" stroke-width="2" marker-start="url(#seta)" marker-end="url(#seta)">
+    <path d="M 222 87 H 307"/>
+    <path d="M 511 87 H 595"/>
+    <path d="M 120 132 V 182"/>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle" fill="#24213a">
+    <g font-size="18" font-weight="bold">
+      <text x="120" y="80">App Expo</text>
+      <text x="409" y="80">Backend Express</text>
+      <text x="697" y="80">PostgreSQL</text>
+      <text x="120" y="220">APIs externas</text>
+    </g>
+    <g font-size="13">
+      <text x="120" y="103">React Navigation e Axios</text>
+      <text x="409" y="103">Rotas e regras de negócio</text>
+      <text x="697" y="103">Dados persistentes</text>
+      <text x="120" y="243">ViaCEP e BrasilAPI</text>
+      <text x="265" y="75">HTTP/JSON</text>
+      <text x="553" y="75">SQL / pg</text>
+      <text x="168" y="161">HTTPS/JSON</text>
+    </g>
+  </g>
+</svg>
