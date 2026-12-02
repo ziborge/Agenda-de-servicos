@@ -2,9 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { CustomButton, Estado, estilos } from '../components/Interface';
+import { CustomButton, Estado, estilos, TextoErro } from '../components/Interface';
 import type { Pilha } from '../navigation/types';
-import { api } from '../services/api';
+import { useSessao } from '../services/sessao';
+import { api, mensagemDeErro } from '../services/api';
 import { buscarFeriados, Feriado } from '../services/externas';
 import { useConsulta } from '../services/useConsulta';
 import type { Agendamento, Resumo } from '../types';
@@ -13,6 +14,20 @@ import { CartaoAgendamento } from './Listas';
 
 export function Inicio() {
   const nav = useNavigation<NativeStackNavigationProp<Pilha>>();
+  const { sessao, sair } = useSessao();
+  const [saindo, setSaindo] = useState(false);
+  const [falhaSaida, setFalhaSaida] = useState('');
+
+  async function encerrarSessao() {
+    setSaindo(true);
+    setFalhaSaida('');
+    try {
+      await sair();
+    } catch (erro) {
+      setFalhaSaida(mensagemDeErro(erro));
+      setSaindo(false);
+    }
+  }
   const consulta = useConsulta(useCallback(async (signal) => {
     const { data: resumo } = await api.get<Resumo>('/resumo', { signal });
     const { data: agenda } = await api.get<Agendamento[]>('/agendamentos', {
@@ -49,7 +64,12 @@ export function Inicio() {
   return <FlatList style={estilos.pagina} contentContainerStyle={estilos.conteudo}
     data={consulta.erro ? [] : consulta.dados?.proximos} keyExtractor={(item) => String(item.id_agendamento)}
     ListHeaderComponent={<View style={{ gap: 14, marginBottom: 12 }}>
-      <Text style={estilos.titulo}>Agenda de Serviços</Text>
+      <View style={[estilos.linha, { justifyContent: 'space-between', alignItems: 'center' }]}>
+        <Text style={estilos.titulo}>Agenda de Serviços</Text>
+        <CustomButton tipo="secundario" rotulo={saindo ? 'Saindo…' : 'Sair'} desativado={saindo} acao={encerrarSessao} />
+      </View>
+      <Text style={estilos.texto}>Olá, {sessao?.usuario.nome}</Text>
+      <TextoErro texto={falhaSaida} />
       {resumo ? <Text style={estilos.suave}>{dataBrasil(resumo.data)} · {resumo.hoje.filter((a) => a.status !== 'cancelado').length} atendimentos hoje</Text> : null}
       <CustomButton rotulo="Novo agendamento" acao={() => nav.navigate('Agendamento', {})} />
       {resumo ? <View style={estilos.linha}>

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { TextInputProps } from 'react-native';
 import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { cor, espaco } from '../constants/design';
 
@@ -33,13 +34,17 @@ export function CustomButton({ rotulo, acao, tipo = 'principal', desativado = fa
   </Pressable>;
 }
 
-export function Campo({ rotulo, valor, alterar, erro, dica, numerico, multiline, maximo }:
+export function Campo({ rotulo, valor, alterar, erro, dica, numerico, multiline, maximo, teclado, seguro, autoComplete }:
   { rotulo: string; valor: string; alterar: (valor: string) => void; erro?: string; dica?: string; numerico?: boolean;
-    multiline?: boolean; maximo?: number }) {
+    multiline?: boolean; maximo?: number; teclado?: TextInputProps['keyboardType'];
+    seguro?: boolean; autoComplete?: TextInputProps['autoComplete'] }) {
   return <View style={{ gap: 5 }}>
     <Text style={estilos.texto}>{rotulo}</Text>
     <TextInput accessibilityLabel={rotulo} value={valor} onChangeText={alterar}
-      placeholder={dica} placeholderTextColor={cor.suave} keyboardType={numerico ? 'decimal-pad' : 'default'}
+      placeholder={dica} placeholderTextColor={cor.suave} keyboardType={teclado ?? (numerico ? 'decimal-pad' : 'default')}
+      secureTextEntry={seguro} autoComplete={autoComplete}
+      autoCapitalize={teclado === 'email-address' || autoComplete === 'current-password' || autoComplete === 'new-password'
+        ? 'none' : undefined}
       autoCorrect={false} multiline={multiline} maxLength={maximo}
       style={{ minHeight: multiline ? 88 : 46, padding: 10, color: cor.texto, backgroundColor: cor.painel,
         borderWidth: 1, borderColor: erro ? cor.erro : cor.linha, borderRadius: 10 }} />

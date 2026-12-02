@@ -3,6 +3,7 @@ import { FlatList, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Campo, Cartao, CustomButton, Estado, estilos } from '../components/Interface';
+import { FiltroSemana } from '../components/FiltroSemana';
 import type { Pilha } from '../navigation/types';
 import { api } from '../services/api';
 import { useConsulta } from '../services/useConsulta';
@@ -61,9 +62,9 @@ export function Agenda() {
   const consulta = useConsulta(useCallback(async (signal) => {
     const [agenda, resumo] = await Promise.all([
       api.get<Agendamento[]>('/agendamentos', { signal, params: { data: diaInvalido ? undefined : data || undefined, status } }),
-      api.get<{ fuso: string }>('/resumo', { signal }),
+      api.get<{ fuso: string; data: string }>('/resumo', { signal }),
     ]);
-    return { agenda: agenda.data, fuso: resumo.data.fuso };
+    return { agenda: agenda.data, fuso: resumo.data.fuso, hoje: resumo.data.data };
   }, [data, status, diaInvalido]));
   const lista = consulta.dados?.agenda.filter((item) => (item.cliente ?? '').toLocaleLowerCase('pt-BR').includes(busca.trim().toLocaleLowerCase('pt-BR')));
   return <FlatList style={estilos.pagina} contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled"
@@ -73,6 +74,7 @@ export function Agenda() {
       <Text style={estilos.titulo}>Agenda</Text>
       <CustomButton rotulo="Novo agendamento" acao={() => nav.navigate('Agendamento', {})} />
       <Campo rotulo="Buscar cliente" valor={busca} alterar={setBusca} />
+      {consulta.dados ? <FiltroSemana hoje={consulta.dados.hoje} selecionado={data} selecionar={setData} /> : null}
       <Campo rotulo="Filtrar por data" valor={data} alterar={setData} dica="AAAA-MM-DD"
         maximo={10} erro={diaInvalido ? 'Informe uma data válida ou deixe em branco.' : undefined} />
       <View style={estilos.linha}>

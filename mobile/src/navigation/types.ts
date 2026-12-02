@@ -1,6 +1,9 @@
 import type { Entidade } from '../types';
 
 export type Pilha = {
+  BoasVindas: undefined;
+  Entrar: undefined;
+  CriarConta: undefined;
   Abas: undefined;
   Cadastro: { entidade: Entidade; id?: number };
   Agendamento: { id?: number };
