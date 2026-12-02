@@ -6,7 +6,7 @@ O app usa Expo, TypeScript e React Navigation. A API própria usa Node.js, Expre
 
 ## Vídeo de demonstração
 
-Veja o cadastro de conta, a consulta de CEP pelo ViaCEP e o agendamento até o cancelamento. [Baixar a demonstração em MP4 (2 min e 3 s)](https://github.com/ziborge/Agenda-de-servicos/raw/refs/heads/video-demonstracao/docs/demonstracao-agenda-pausada.mp4)
+[Vídeo de demonstração](https://github.com/ziborge/Agenda-de-servicos/raw/refs/heads/video-demonstracao/docs/demonstracao-agenda-pausada.mp4)
 
 ## Executar no Windows com PowerShell
 
