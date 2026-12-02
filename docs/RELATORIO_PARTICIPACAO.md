@@ -5,18 +5,33 @@
 - **Entrega** Projeto Segunda Unidade
 - **Projeto** Agenda de Serviços
 
-## Responsabilidades no frontend original do ServiceHub
+## Relatos individuais sobre o frontend original do ServiceHub
 
-A tabela registra a divisão de trabalho informada pelo grupo para o projeto anterior, que serviu de referência para o app da AV2. [Repositório original do ServiceHub](https://github.com/ViniciusTeles06/Agenda-de-servicos#equipe)
+Os depoimentos abaixo registram o trabalho no projeto web que serviu de referência para a versão mobile da AV2. Algumas áreas citadas, como pagamentos e folgas, pertencem ao projeto web. [Repositório original do ServiceHub](https://github.com/ViniciusTeles06/Agenda-de-servicos#equipe)
 
-| Integrante | Responsabilidade no frontend original |
-| --- | --- |
-| Vinicius Teles | Estrutura do projeto, layout, acesso, serviços, profissionais e workspace |
-| Heitor Luiz | Agendamentos e calendário |
-| Saul Saldanha de Moura | Landing page e configurações do negócio |
-| Farlysson Katzenberg | Clientes |
-| Manoel Davi de Moura | Categorias de serviços e folgas/férias dos profissionais |
-| Maria Clara Lourenço | Pagamentos |
+### Vinicius Teles
+
+Fiquei responsável pela estruturação do front-end do projeto, desenvolvendo o layout da aplicação, as telas de acesso, as áreas de serviços e profissionais, além da organização do workspace do sistema.
+
+### Heitor Luiz
+
+Desenvolvi a parte de agendamentos e calendário do sistema, buscando facilitar a organização e a visualização dos compromissos de forma prática e intuitiva.
+
+### Saul Saldanha de Moura
+
+Fiquei responsável pela criação da landing page e pela implementação da área de configurações do negócio, trabalhando na apresentação e personalização da aplicação.
+
+### Farlysson Katzemberg
+
+Desenvolvi a tela de clientes, implementando as funcionalidades de cadastro, busca, edição e exclusão. Também realizei a integração com a API ViaCEP para o preenchimento automático do endereço através do CEP.
+
+### Manoel Davi de Moura
+
+Desenvolvi a área de categorias de serviços e a parte de gerenciamento de folgas e férias dos profissionais, auxiliando na organização dos serviços e da disponibilidade dos profissionais.
+
+### Maria Clara Lourenço
+
+Fiquei responsável pelo desenvolvimento da área de pagamentos do sistema, trabalhando na organização e no gerenciamento das informações relacionadas aos pagamentos dos serviços.
 
 ## Contribuições na AV2
 
