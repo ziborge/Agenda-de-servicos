@@ -29,7 +29,7 @@ export function CustomButton({ rotulo, acao, tipo = 'principal', desativado = fa
       borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10, minHeight: 44, justifyContent: 'center',
       opacity: desativado ? 0.45 : pressed ? 0.75 : 1,
     })}>
-    <Text style={{ color: tipo === 'principal' ? cor.tinta : cor.texto, fontWeight: '700', textAlign: 'center' }}>{rotulo}</Text>
+    <Text style={{ color: tipo !== 'secundario' ? cor.tinta : cor.texto, fontWeight: '700', textAlign: 'center' }}>{rotulo}</Text>
   </Pressable>;
 }
 
